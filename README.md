@@ -83,6 +83,19 @@ For a phone on the same Wi-Fi, use your PC's LAN IP as the backend URL, e.g.
 `http://192.168.1.20:8000`, and allow port 8000 through the firewall. On the
 Android emulator use `http://10.0.2.2:8000`.
 
+### Quick public URL from this PC (no account)
+
+If you just want the phone to reach the backend now, run the included script:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File backend\start-tunnel.ps1
+```
+
+It starts the backend and a free Cloudflare quick tunnel, then prints a
+`https://<random>.trycloudflare.com` URL. On this machine there is a
+**lazy server** desktop shortcut that does the same. The URL changes each
+time the tunnel restarts (re-enter it in the app), and the PC must stay on.
+
 ### Deploy to Render or Railway
 
 The included `Dockerfile` is ready for both. Render needs a Git repository;
