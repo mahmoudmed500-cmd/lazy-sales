@@ -1,0 +1,28 @@
+# Render Blueprint for the lazy backend.
+# In Render: New + -> Blueprint -> pick this repo -> Apply.
+# Then fill the secret variables (marked sync: false) in the dashboard.
+services:
+  - type: web
+    name: lazy-backend
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: SUPABASE_URL
+        value: https://frloycecpikmjutwvuzm.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SHOP_PIN
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: MAX_AUDIO_MB
+        value: "10"
