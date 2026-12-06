@@ -8,7 +8,7 @@ the shop sees the new sale appear live.
 ```
 ┌─────────────────┐   audio + PIN   ┌──────────────────┐   items   ┌────────────┐
 │  Flutter APK    │ ──────────────► │  FastAPI backend │ ────────► │  Supabase  │
-│  (record/hold)  │                 │  Gemini 2.5 Flash│           │  `sales`   │
+│  (record/hold)  │                 │  Gemini 3.5 Lite │           │  `sales`   │
 └─────────────────┘                 └──────────────────┘           └─────┬──────┘
         ▲                                                               │
         └──────────────── Realtime (INSERT/UPDATE/DELETE) ──────────────┘
@@ -68,7 +68,7 @@ GEMINI_API_KEY=...
 GEMINI_MODEL=gemini-3.5-flash-lite
 SUPABASE_URL=https://YOUR-PROJECT.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=...
-SHOP_PIN=2468
+SHOP_PIN=YOUR-SHOP-PIN
 ```
 
 Start it:
@@ -108,7 +108,7 @@ Railway can deploy this folder directly with its CLI.
 3. Set **Root Directory** to `backend` and **Runtime** to **Docker**.
 4. Add these environment variables:
    `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`,
-   `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SHOP_PIN=2468`,
+   `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SHOP_PIN=YOUR-SHOP-PIN`,
    `ALLOWED_ORIGINS=*`, `MAX_AUDIO_MB=10`.
 5. Deploy, then open `https://<service>.onrender.com/health`.
 6. In the app's setup screen, enter that URL as the **Backend URL**.
@@ -159,6 +159,21 @@ On macOS/Linux replace `^` with `\`. On the first launch enter:
 - **Shop PIN** — must equal `SHOP_PIN` on the backend
 
 Tap **Test server** to confirm the URL before saving.
+
+### Run on the PC (Windows desktop)
+
+`app/windows` is included, so you can test the full flow — including the real
+microphone and upload — without a phone:
+
+```bash
+cd app
+flutter run -d windows ^
+  --dart-define=SUPABASE_URL=https://YOUR-PROJECT.supabase.co ^
+  --dart-define=SUPABASE_ANON_KEY=YOUR-ANON-KEY
+```
+
+`app/web` is included too (`flutter run -d chrome`), but web builds cannot open
+a temporary audio file, so use Windows or the phone to test voice uploads.
 
 ### Android permissions
 

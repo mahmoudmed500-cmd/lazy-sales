@@ -159,7 +159,8 @@ class VoiceSaleApi {
     try {
       final response = await client
           .get(Uri.parse('$backendUrl/health'))
-          .timeout(const Duration(seconds: 10));
+          // Render/Railway free tiers can take ~50s to wake from sleep.
+          .timeout(const Duration(seconds: 55));
       return response.statusCode == 200;
     } catch (_) {
       return false;

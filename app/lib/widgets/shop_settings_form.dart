@@ -108,7 +108,7 @@ class _ShopSettingsFormState extends State<ShopSettingsForm> {
       _testSucceeded = ok;
       _testMessage = ok
           ? 'Server is online.'
-          : 'Could not reach the server. Check the URL and connection.';
+          : 'Server did not answer. If it was asleep, wait a minute and test again.';
     });
   }
 

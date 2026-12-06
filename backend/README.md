@@ -32,7 +32,7 @@ Edit `.env` and fill in:
 | `GEMINI_API_KEY` | https://aistudio.google.com/apikey |
 | `SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API → `service_role` secret |
-| `SHOP_PIN` | Any PIN you choose, e.g. `2468`. The app must send the same value. |
+| `SHOP_PIN` | Any PIN you choose, e.g. `1234`. The app must send the same value. |
 
 Run it:
 
@@ -50,7 +50,7 @@ Manual test with a real recording:
 
 ```bash
 curl -X POST http://localhost:8000/log-voice-sale ^
-  -H "X-Shop-Pin: 2468" ^
+  -H "X-Shop-Pin: YOUR-SHOP-PIN" ^
   -F "logged_by=Mouhamed" ^
   -F "audio=@sale.m4a"
 ```
